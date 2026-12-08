@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trigonometry on Triangles: The Law of Sines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14214d; --ink-soft:#3a4568; --paper:#f8f5ec; --parchment:#efe8d8;
+  --gold:#a9822c; --gold-soft:#c9a95c; --royal:#1f3fa0;
+  --line:rgba(20,33,77,.16);
+  --bg:var(--paper); --text:var(--ink); --dim:var(--ink-soft); --panel:var(--parchment);
+  --rail:#14214d; --rail-text:#efe8d8; --accent:var(--royal); --ok:#2f7a45; --bad:#8a2f2f;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1530; --text:#ece6d6; --dim:#b9b2a0; --panel:#18204a; --line:rgba(233,224,196,.18);
+  --rail:#0a0f24; --accent:#8fb0ff; --gold:#d3ad4c; --ok:#6fc08a; --bad:#e08a8a; color-scheme:dark;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Source Serif 4",Georgia,serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.rail{position:sticky;top:0;align-self:start;height:100vh;background:var(--rail);color:var(--rail-text);padding:2rem 1.25rem;font-family:Inter,sans-serif;overflow-y:auto;border-right:2px solid var(--gold)}
+@media(max-width:860px){.rail{z-index:5;height:auto;display:flex;gap:.5rem;overflow-x:auto;padding:.8rem 1rem;border-right:0;border-bottom:2px solid var(--gold)}}
+.rail-title{font-family:Fraunces,serif;font-size:1rem;font-weight:600;margin:0 0 1.6rem;color:var(--gold-soft);line-height:1.3}
+@media(max-width:860px){.rail-title{display:none}}
+.rail-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.15rem}
+@media(max-width:860px){.rail-list{flex-direction:row}}
+.rail-item{display:flex;align-items:baseline;gap:.65rem;padding:.55rem .45rem;border-radius:6px;cursor:pointer;font-size:.82rem;color:rgba(239,232,216,.55);white-space:nowrap;transition:.2s}
+.rail-item:hover{color:var(--rail-text);background:rgba(239,232,216,.07)}
+.rail-item.active{color:#fff}
+.rail-item.active .rn{color:#ffd978}
+.rn{font-family:Fraunces,serif;font-weight:600;font-style:italic;color:var(--gold-soft);min-width:2.2ch}
+main{padding-bottom:5rem}
+.hero,section.chapter,.checkpoint{max-width:780px;margin:0 auto;padding-left:2.5rem;padding-right:2.5rem}
+@media(max-width:600px){.hero,section.chapter,.checkpoint{padding-left:1.1rem;padding-right:1.1rem}}
+.hero{padding-top:4rem;padding-bottom:2.5rem}
+.eyebrow-line{display:flex;align-items:center;gap:.7rem;margin-bottom:1.3rem;color:var(--dim);font:.8rem Inter,sans-serif}
+.eyebrow-line .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(2.1rem,5vw,3.1rem);line-height:1.1;margin:0 0 1rem;letter-spacing:-.01em}
+h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+.lede{font-size:1.15rem;color:var(--dim);max-width:58ch;margin:0}
+section.chapter{padding-top:2.8rem;padding-bottom:2.8rem;border-top:1px solid var(--line);scroll-margin-top:3.5rem;position:relative}
+section.chapter::before{content:"";position:absolute;top:-4px;left:2.5rem;width:56px;height:7px;background:var(--gold);border-radius:4px}
+@media(max-width:600px){section.chapter::before{left:1.1rem}}
+.kicker{display:flex;align-items:baseline;gap:.8rem;margin-bottom:.8rem}
+.cnum{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:1.6rem;color:var(--gold)}
+.ctag{font:.78rem Inter,sans-serif;color:var(--dim)}
+h2{font-family:Fraunces,serif;font-weight:600;font-size:1.7rem;line-height:1.2;margin:0 0 1rem}
+section.chapter p{margin:0 0 1rem;font-size:1.05rem}
+b,strong{font-weight:600;color:var(--accent)}
+/* maths */
+var{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:1.04em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .22em;line-height:1.25}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em .08em}
+.frac>span:last-child{padding:.08em .3em 0}
+.frac .frac{font-size:.88em}
+.rt{border-top:1.5px solid currentColor;padding:0 .08em}
+.eq{margin:1.4rem 0;padding:1rem .8rem;text-align:center;font-size:1.3rem;overflow-x:auto;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);background:linear-gradient(90deg,transparent,rgba(169,130,44,.1),transparent);white-space:nowrap}
+.eq.big{font-size:1.5rem;border:2px solid var(--gold);border-radius:6px;background:var(--panel)}
+.eq small{display:block;margin-top:.5rem;font:.78rem Inter,sans-serif;color:var(--dim);white-space:normal}
+/* simulator */
+.sim{margin:1.4rem 0;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:1rem 1.1rem;font-family:Inter,sans-serif}
+.sim svg{width:100%;height:auto;display:block}
+.pl{fill:rgba(169,130,44,.2);stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
+.pr{fill:rgba(31,63,160,.16);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
+.ra{fill:none;stroke:var(--dim);stroke-width:1}
+.arc{fill:none;stroke:var(--gold);stroke-width:1.6}
+.vx{font:600 16px Fraunces,serif;fill:var(--text)}
+.lbl{font:italic 14px "Source Serif 4",serif;fill:var(--dim)}
+.g{transition:transform .45s ease}
+@media(prefers-reduced-motion:reduce){.g{transition:none}}
+.row{display:flex;align-items:center;gap:10px;margin:.4rem 0;font-size:.88rem;color:var(--dim)}
+.row label{min-width:64px}.row input{flex:1;accent-color:var(--gold)}
+.row output{min-width:46px;text-align:right;color:var(--text);font-weight:600}
+.btn{margin-top:.4rem;padding:.5rem 1rem;font:600 .85rem Inter,sans-serif;background:var(--rail);color:#f3e3b0;border:1px solid var(--gold);border-radius:5px;cursor:pointer}
+.btn:hover{background:var(--royal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:.9rem}
+.metrics div{background:var(--bg);padding:.7rem .9rem}
+.metrics span{display:block;font-size:.74rem;color:var(--dim)}
+.metrics b{font:700 1.2rem Fraunces,serif;color:var(--accent)}
+.chk{margin-top:.8rem;padding:.8rem 1rem;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--royal);border-radius:4px;font-size:.88rem;line-height:2.1;font-family:"Source Serif 4",serif}
+.chk .val{font-weight:600;color:var(--accent)}
+/* callouts */
+.look{margin:1.4rem 0;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.look summary{cursor:pointer;list-style:none;padding:.85rem 1.1rem;font:600 .88rem Inter,sans-serif;display:flex;gap:.6rem}
+.look summary::-webkit-details-marker{display:none}
+.look summary::before{content:"+";font-family:Fraunces,serif;color:var(--gold);font-size:1.1rem;width:1em}
+.look[open] summary::before{content:"–"}
+.look .inner{padding:0 1.1rem 1.1rem 2.6rem;font-size:1rem}
+.look .inner p{margin:0 0 .7rem!important;font-size:1rem!important}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.9rem;margin:1.4rem 0}
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;padding:.9rem 1.1rem}
+.card .t{font:700 1rem Fraunces,serif;color:var(--accent);margin-bottom:.25rem}
+.card .d{font:.88rem/1.55 "Source Serif 4",serif;color:var(--dim)}
+.problem{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--royal);border-radius:4px}
+.problem p{margin:0!important}
+ol.steps{padding-left:1.2rem}ol.steps li{margin-bottom:.7rem}
+/* quiz */
+.checkpoint{padding-top:2.8rem;border-top:1px solid var(--line)}
+.checkpoint>p{color:var(--dim);margin:0 0 1.5rem}
+.qi{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.1rem 1.3rem;margin-bottom:1rem}
+.qq{font:600 .96rem Inter,sans-serif;margin-bottom:.7rem}
+.qo{display:flex;flex-direction:column;gap:.45rem}
+.qo button{font:.9rem Inter,sans-serif;text-align:left;padding:.55rem .8rem;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:5px;cursor:pointer}
+.qo button:hover:not([disabled]){border-color:var(--gold)}
+.qo button.ok{border-color:var(--ok);background:rgba(47,122,69,.14);font-weight:600}
+.qo button.no{border-color:var(--bad);background:rgba(138,47,47,.12)}
+.qf{display:none;margin-top:.7rem;font:.86rem Inter,sans-serif;color:var(--dim)}.qf.show{display:block}
+footer{max-width:780px;margin:0 auto;padding:0 2.5rem;font:.8rem Inter,sans-serif;color:var(--dim)}
+@media(max-width:600px){footer{padding:0 1.1rem}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="rail">
+  <p class="rail-title">Trigonometry<br>on Triangles</p>
+  <ul class="rail-list">
+    <li class="rail-item" data-target="s0"><span class="rn">&#9651;</span><span>Explore the triangle</span></li>
+    <li class="rail-item" data-target="s1"><span class="rn">I.</span><span>The height, twice</span></li>
+    <li class="rail-item" data-target="s2"><span class="rn">II.</span><span>Where 2R comes from</span></li>
+    <li class="rail-item" data-target="s3"><span class="rn">III.</span><span>Crevices to note</span></li>
+    <li class="rail-item" data-target="s4"><span class="rn">IV.</span><span>Exemplar 1</span></li>
+    <li class="rail-item" data-target="s5"><span class="rn">&#10003;</span><span>Check yourself</span></li>
+  </ul>
+</nav>
+<main>
+<div class="hero">
+  <div class="eyebrow-line"><span>Sines and Cosines</span><span class="rule"></span><span>Module 1 of 3</span></div>
+  <h1>One triangle, split in two, and <em>the Law of Sines</em> falls out</h1>
+  <p class="lede">Drop a perpendicular from one corner, pull the two right-angled halves apart, and the sine rule and the cosine rule can both be read straight off the pieces.</p>
+</div>
+
+<section class="chapter" id="s0">
+  <div class="kicker"><span class="cnum">&#9651;</span><span class="ctag">Interactive simulator</span></div>
+  <h2>Split the triangle and watch the numbers</h2>
+  <div class="sim">
+    <svg viewBox="0 0 680 285" role="img" aria-label="Triangle ABC split by the altitude CH into two right triangles that can be pulled apart">
+      <g class="g" id="gL">
+        <polygon id="pL" class="pl"></polygon><path id="raL" class="ra"></path><path id="arc" class="arc"></path>
+        <text id="tA" class="vx">A</text><text id="tC" class="vx" text-anchor="middle">C</text><text id="tHL" class="vx" text-anchor="middle">H</text>
+        <text id="tb" class="lbl" text-anchor="end">b</text><text id="tAH" class="lbl" text-anchor="end"></text>
+      </g>
+      <g class="g" id="gR">
+        <polygon id="pR" class="pr"></polygon><path id="raR" class="ra"></path>
+        <text id="tB" class="vx">B</text><text id="tCR" class="vx" text-anchor="middle">C</text><text id="tHR" class="vx" text-anchor="middle">H</text>
+        <text id="ta" class="lbl">a</text><text id="th" class="lbl">h</text><text id="tHB" class="lbl"></text>
+      </g>
+    </svg>
+    <div class="row"><label for="b">Side <var>b</var></label><input type="range" id="b" min="3" max="6" step="0.5" value="5"><output id="ob"></output></div>
+    <div class="row"><label for="c">Side <var>c</var></label><input type="range" id="c" min="6" max="10" step="0.5" value="8"><output id="oc"></output></div>
+    <div class="row"><label for="A">Angle <var>A</var></label><input type="range" id="A" min="20" max="85" step="1" value="50"><output id="oA"></output></div>
+    <button class="btn" id="sepbtn" type="button">Separate the triangles</button>
+    <div class="metrics">
+      <div><span><var>a</var> (side BC)</span><b id="va"></b></div>
+      <div><span>Angle <var>B</var></span><b id="vB"></b></div>
+      <div><span>Angle <var>C</var></span><b id="vC"></b></div>
+      <div><span><var>h</var> = <var>b</var> sin <var>A</var></span><b id="vh"></b></div>
+    </div>
+    <div class="chk" id="chk"></div>
+  </div>
+  <p>Watch the bottom panel while you drag. The <b>three sine-rule ratios stay equal</b>, and the <b>Pythagoras value always matches the cosine-rule value</b>. Those two facts are Modules 2 and 3.</p>
+  <details class="look">
+    <summary>Why does the slider stop at 85°?</summary>
+    <div class="inner"><p>If <var>A</var> is obtuse, <var>H</var> lands <b>outside</b> the triangle, on the extension of BA. The algebra is unchanged, because cos <var>A</var> is then negative, and <var>HB</var> = <var>c</var> &minus; <var>b</var> cos <var>A</var> simply becomes larger than <var>c</var>.</p></div>
+  </details>
+</section>
+
+<section class="chapter" id="s1">
+  <div class="kicker"><span class="cnum">I.</span><span class="ctag">Module 1</span></div>
+  <h2>The Law of Sines: reading the height two ways</h2>
+  <p>From the separated triangles you can read off the height <var>h</var> in two ways:</p>
+  <div class="cards">
+    <div class="card"><div class="t">Left triangle</div><div class="d"><var>h</var> = <var>b</var> sin <var>A</var></div></div>
+    <div class="card"><div class="t">Right triangle</div><div class="d"><var>h</var> = <var>a</var> sin <var>B</var></div></div>
+  </div>
+  <p>Equate them: <var>a</var> sin <var>B</var> = <var>b</var> sin <var>A</var>. Dividing both sides by sin <var>A</var> sin <var>B</var> gives</p>
+  <div class="eq"><span class="frac"><span><var>a</var></span><span>sin <var>A</var></span></span> = <span class="frac"><span><var>b</var></span><span>sin <var>B</var></span></span></div>
+  <p>Dropping an altitude from another vertex brings in <var>c</var> in exactly the same way. The result is the <b>Law of Sines</b>:</p>
+  <div class="eq big">
+    <span class="frac"><span><var>a</var></span><span>sin <var>A</var></span></span> =
+    <span class="frac"><span><var>b</var></span><span>sin <var>B</var></span></span> =
+    <span class="frac"><span><var>c</var></span><span>sin <var>C</var></span></span> = 2<var>R</var>
+    <small>where <var>R</var> is the circumradius, the radius of the circle through all three vertices.</small>
+  </div>
+</section>
+
+<section class="chapter" id="s2">
+  <div class="kicker"><span class="cnum">II.</span><span class="ctag">Module 1</span></div>
+  <h2>Where the 2R comes from</h2>
+  <p>The <b>2<var>R</var></b> comes from the <b>circumcircle</b>. Draw the diameter BD through B, so that BD = 2<var>R</var>. Then:</p>
+  <ol class="steps">
+    <li>Angle BCD = <b>90°</b>, because it is an angle in a semicircle.</li>
+    <li>Angle <var>D</var> = angle <var>A</var>, because both stand on the same arc BC.</li>
+    <li>So, in the right-angled triangle BCD, sin <var>A</var> = sin <var>D</var> = BC &divide; BD.</li>
+  </ol>
+  <div class="eq">sin <var>A</var> = <span class="frac"><span>BC</span><span>BD</span></span> = <span class="frac"><span><var>a</var></span><span>2<var>R</var></span></span>
+    &nbsp;&#8658;&nbsp; <span class="frac"><span><var>a</var></span><span>sin <var>A</var></span></span> = 2<var>R</var></div>
+</section>
+
+<section class="chapter" id="s3">
+  <div class="kicker"><span class="cnum">III.</span><span class="ctag">Module 1</span></div>
+  <h2>Crevices worth noting</h2>
+  <div class="cards">
+    <div class="card"><div class="t">Equivalent forms</div><div class="d"><var>a</var> = 2<var>R</var> sin <var>A</var>, and <var>a</var> : <var>b</var> : <var>c</var> = sin <var>A</var> : sin <var>B</var> : sin <var>C</var>.</div></div>
+    <div class="card"><div class="t">Largest side</div><div class="d">The <b>larger side always faces the larger angle</b>.</div></div>
+    <div class="card"><div class="t">What it needs</div><div class="d">A <b>matched pair</b> (a side and its opposite angle) plus one more piece. It handles <b>ASA</b>, <b>AAS</b> and <b>SSA</b>.</div></div>
+  </div>
+  <details class="look">
+    <summary>A caution about SSA</summary>
+    <div class="inner"><p>With SSA the given angle is not between the two given sides, so the data can describe <b>no triangle, one triangle, or two triangles</b>. This is called the ambiguous case. Check whether the unknown angle could also be the supplement (180° minus the angle you found).</p></div>
+  </details>
+</section>
+
+<section class="chapter" id="s4">
+  <div class="kicker"><span class="cnum">IV.</span><span class="ctag">Worked example</span></div>
+  <h2>Exemplar 1</h2>
+  <div class="problem"><p>In triangle ABC, <var>A</var> = 30°, <var>B</var> = 45° and <var>a</var> = 6. Find <var>C</var>, <var>b</var>, <var>R</var> and <var>c</var>. <b>Try it before reading on.</b></p></div>
+  <details class="look">
+    <summary>Show the worked solution</summary>
+    <div class="inner">
+      <p><b>Angle <var>C</var>.</b> <var>C</var> = 180° &minus; 30° &minus; 45° = <b>105°</b>.</p>
+      <p><b>Side <var>b</var>.</b></p>
+      <div class="eq"><var>b</var> = <span class="frac"><span><var>a</var> sin <var>B</var></span><span>sin <var>A</var></span></span> = <span class="frac"><span>6 &times; <span class="frac"><span><span class="rt">2</span></span><span>2</span></span></span><span><span class="frac"><span>1</span><span>2</span></span></span></span> = 6<span class="rt">2</span> &asymp; <b>8.49</b></div>
+      <p><b>Circumradius <var>R</var>.</b></p>
+      <div class="eq">2<var>R</var> = <span class="frac"><span><var>a</var></span><span>sin <var>A</var></span></span> = <span class="frac"><span>6</span><span><span class="frac"><span>1</span><span>2</span></span></span></span> = 12 &nbsp;&#8658;&nbsp; <var>R</var> = <b>6</b></div>
+      <p><b>Side <var>c</var>.</b></p>
+      <div class="eq"><var>c</var> = 2<var>R</var> sin <var>C</var> = 12 sin 105° = 3(<span class="rt">6</span> + <span class="rt">2</span>) &asymp; <b>11.59</b></div>
+    </div>
+  </details>
+</section>
+
+<section class="checkpoint" id="s5">
+  <div class="kicker"><span class="cnum">&#10003;</span><span class="ctag">Check yourself</span></div>
+  <h2>Three quick questions</h2>
+  <p>Tap an answer. Nothing is recorded, so guess freely.</p>
+  <div class="qi" data-c="2"><div class="qq">In a triangle, <var>A</var> = 30°, <var>B</var> = 90° and <var>a</var> = 5. What is <var>b</var>?</div>
+    <div class="qo"><button>2.5</button><button>10</button><button>5</button><button>8.66</button></div>
+    <div class="qf">sin 90° = 1 and sin 30° = &frac12;, so <var>b</var> = 5 &divide; &frac12; = 10. This is the hypotenuse, as it should be.</div></div>
+  <div class="qi" data-c="2"><div class="qq">Which fact turns sin <var>A</var> into <var>a</var> &divide; 2<var>R</var>?</div>
+    <div class="qo"><button>The angle sum of a triangle is 180°</button><button>The angle in a semicircle is 90°</button><button>The larger side faces the larger angle</button></div>
+    <div class="qf">Because BD is a diameter, angle BCD = 90°, which gives the right-angled triangle BCD.</div></div>
+  <div class="qi" data-c="3"><div class="qq">The case SSA can give how many triangles?</div>
+    <div class="qo"><button>Always exactly one</button><button>One or two only</button><button>None, one or two</button></div>
+    <div class="qf">This is the ambiguous case: the given side may be too short to reach, may just touch, or may reach in two places.</div></div>
+</section>
+<footer>Next: Module 2, the Law of Cosines.</footer>
+</main>
+</div>
+<script>
+var sep=false,$=function(i){return document.getElementById(i)};
+function st(i,o){var e=$(i);for(var k in o)e.setAttribute(k,o[k])}
+function fr(n,d){return '<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>'}
+function tog(){sep=!sep;$('gL').style.transform='translateX('+(sep?-44:0)+'px)';$('gR').style.transform='translateX('+(sep?44:0)+'px)';$('sepbtn').textContent=sep?'Rejoin the triangles':'Separate the triangles'}
+function draw(){
+var b=+$('b').value,c=+$('c').value,A=+$('A').value,r=A*Math.PI/180,sc=28,x0=210,y0=235;
+var AH=b*Math.cos(r),h=b*Math.sin(r),HB=c-AH,a=Math.sqrt(h*h+HB*HB);
+var Hx=x0+AH*sc,Cy=y0-h*sc,Bx=x0+c*sc;
+var B=Math.acos((a*a+c*c-b*b)/(2*a*c))*180/Math.PI,C=180-A-B;
+var f=function(n,d){return n.toFixed(d)};
+$('ob').textContent=f(b,1);$('oc').textContent=f(c,1);$('oA').textContent=A+'°';
+st('pL',{points:x0+','+y0+' '+Hx+','+y0+' '+Hx+','+Cy});
+st('pR',{points:Hx+','+y0+' '+Bx+','+y0+' '+Hx+','+Cy});
+st('raL',{d:'M'+(Hx-9)+','+y0+' L'+(Hx-9)+','+(y0-9)+' L'+Hx+','+(y0-9)});
+st('raR',{d:'M'+(Hx+9)+','+y0+' L'+(Hx+9)+','+(y0-9)+' L'+Hx+','+(y0-9)});
+st('arc',{d:'M'+(x0+30)+','+y0+' A30 30 0 0 0 '+(x0+30*Math.cos(r))+','+(y0-30*Math.sin(r))});
+st('tA',{x:x0-18,y:y0+16});st('tC',{x:Hx,y:Cy-10});st('tCR',{x:Hx,y:Cy-10});
+st('tHL',{x:Hx,y:y0+18});st('tHR',{x:Hx,y:y0+18});st('tB',{x:Bx+8,y:y0+4});
+st('tb',{x:(x0+Hx)/2-8,y:(y0+Cy)/2-6});st('ta',{x:(Hx+Bx)/2+8,y:(y0+Cy)/2-6});
+st('th',{x:Hx+7,y:(y0+Cy)/2+4});st('tAH',{x:Hx,y:y0+38});st('tHB',{x:Hx,y:y0+38});
+$('tAH').textContent='AH = b cos A = '+f(AH,2);
+$('tHB').textContent='HB = c − b cos A = '+f(HB,2);
+$('va').textContent=f(a,2);$('vB').textContent=f(B,1)+'°';$('vC').textContent=f(C,1)+'°';$('vh').textContent=f(h,2);
+var s=function(d){return Math.sin(d*Math.PI/180)};
+var V=function(x){return '<span class="val">'+x+'</span>'};
+$('chk').innerHTML='<b>Sine rule:</b> '+fr('<var>a</var>','sin <var>A</var>')+'= '+V(f(a/s(A),3))+' &nbsp;|&nbsp; '+fr('<var>b</var>','sin <var>B</var>')+'= '+V(f(b/s(B),3))+' &nbsp;|&nbsp; '+fr('<var>c</var>','sin <var>C</var>')+'= '+V(f(c/s(C),3))+
+'<br><b>Pythagoras</b> on CHB: <var>h</var>² + <var>HB</var>² = '+V(f(h*h+HB*HB,3))+' &nbsp;|&nbsp; <b>Cosine rule:</b> <var>b</var>² + <var>c</var>² − 2<var>bc</var> cos <var>A</var> = '+V(f(b*b+c*c-2*b*c*Math.cos(r),3));
+}
+['b','c','A'].forEach(function(i){$(i).addEventListener('input',draw)});
+$('sepbtn').addEventListener('click',tog);
+draw();
+var items=[].slice.call(document.querySelectorAll('.rail-item'));
+items.forEach(function(it){it.addEventListener('click',function(){$(it.dataset.target).scrollIntoView()})});
+function spy(){var cur=items[0];items.forEach(function(it){if($(it.dataset.target).getBoundingClientRect().top<innerHeight*.35)cur=it});items.forEach(function(it){it.classList.toggle('active',it===cur)})}
+addEventListener('scroll',spy,{passive:true});spy();
+document.querySelectorAll('.qi').forEach(function(q){var c=+q.dataset.c-1,bs=q.querySelectorAll('button');
+bs.forEach(function(b,i){b.addEventListener('click',function(){bs.forEach(function(x){x.disabled=true});b.classList.add(i===c?'ok':'no');bs[c].classList.add('ok');q.querySelector('.qf').classList.add('show')})})});
+</script>
+</body>
+</html>
